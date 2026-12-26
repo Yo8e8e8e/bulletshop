@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Canvas tote bag">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f4ec"/><stop offset="1" stop-color="#e7dcc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="252" fill="#ffffff" opacity="0.42"/>
+  <path d="M318 352 C318 250 372 236 400 236 C428 236 482 250 482 352" fill="none" stroke="#b6a284" stroke-width="15" stroke-linecap="round"/>
+  <path d="M262 350 H538 L556 742 C557 760 543 774 525 774 H275 C257 774 243 760 244 742 Z" fill="#ddcdaf" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M262 386 H538" stroke="#a8916c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M262 730 H538" stroke="#a8916c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <rect x="366" y="470" width="68" height="40" rx="5" fill="#1f1c18" opacity="0.85"/>
+  <path d="M286 402 V724" stroke="#ffffff" stroke-width="6" opacity="0.35"/>
+  <ellipse cx="400" cy="800" rx="168" ry="17" fill="#1f1c18" opacity="0.10"/>
+</svg>

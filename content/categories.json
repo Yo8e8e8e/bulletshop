@@ -1,0 +1,8 @@
+{
+  "categories": [
+    { "name": "Essentials", "description": "The pieces you reach for every day." },
+    { "name": "Accessories", "description": "Small details, big difference." },
+    { "name": "Home", "description": "For the space you come back to." },
+    { "name": "Gifts", "description": "Ready to give, easy to love." }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Cotton cap">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f3ec"/><stop offset="1" stop-color="#e6e3d5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="252" fill="#ffffff" opacity="0.42"/>
+  <path d="M250 522 C250 372 318 300 400 300 C482 300 550 372 550 522 Z" fill="#6e7a54" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M248 520 C148 520 138 592 232 602 H568 C662 592 652 520 552 520 Z" fill="#5a6444" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="400" cy="300" r="11" fill="#1f1c18"/>
+  <path d="M400 310 V520" stroke="#1f1c18" stroke-width="3" opacity="0.25"/>
+  <path d="M330 330 C310 390 305 460 306 520" stroke="#1f1c18" stroke-width="3" opacity="0.2" fill="none"/>
+  <path d="M470 330 C490 390 495 460 494 520" stroke="#1f1c18" stroke-width="3" opacity="0.2" fill="none"/>
+  <path d="M262 520 C262 400 320 330 400 330" stroke="#ffffff" stroke-width="5" opacity="0.18" fill="none"/>
+  <ellipse cx="400" cy="650" rx="205" ry="17" fill="#1f1c18" opacity="0.10"/>
+</svg>

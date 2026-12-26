@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#8a1c34" />
+  <title>لوحة إدارة المتجر</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- ============ login ============ -->
+<section class="auth" id="authView">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.4"/><path d="M13 12.5l7 8.2 7-8.2M20 20.7V28" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name" id="authBrand">لوحة إدارة المتجر</span>
+    </div>
+
+    <h1>ادخل بحساب GitHub</h1>
+    <p class="lead">كل حاجة بتتحفظ في مستودع المشروع على GitHub مباشرة — مفيش سيرفر ولا قاعدة بيانات، والتوكن بيتخزن على جهازك بس.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="repoInput">اسم المستودع</label>
+        <input id="repoInput" type="text" dir="ltr" placeholder="username/bulletshop" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+        <span class="hint">اليوزرنيم/اسم الريبو زي ما هو في لينك GitHub.</span>
+      </div>
+
+      <div class="field">
+        <label for="tokenInput">التوكن (Fine-grained token)</label>
+        <div class="pass-wrap">
+          <input id="tokenInput" type="password" dir="ltr" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" required />
+          <button type="button" class="pass-toggle" id="passToggle" aria-label="إظهار التوكن">إظهار</button>
+        </div>
+        <span class="hint">توكن صلاحيته Contents: Read and write على الريبو ده بس.</span>
+      </div>
+
+      <p class="form-error" id="loginError" hidden></p>
+
+      <button class="btn btn-maroon full" type="submit" id="loginBtn">دخول</button>
+    </form>
+
+    <details class="steps">
+      <summary>إزاي أعمل التوكن؟ (دقيقة واحدة)</summary>
+      <ol>
+        <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> وانت مسجل دخول.</li>
+        <li><b>Token name:</b> أي اسم، مثلاً <code>bulletshop-admin</code>.</li>
+        <li><b>Expiration:</b> اختار مدة (سنة مثلاً).</li>
+        <li><b>Repository access:</b> اختار <b>Only select repositories</b> ← الريبو بتاع الشوب بس.</li>
+        <li><b>Permissions</b> ← <b>Repository permissions</b> ← دوّر على <b>Contents</b> وخليها <b>Read and write</b>.</li>
+        <li>دوس <b>Generate token</b> وانسخ التوكن (بيظهر مرة واحدة بس) وحطه هنا.</li>
+      </ol>
+    </details>
+
+    <p class="auth-foot">التوكن مش بيتبعت لأي حد — المتصفح بيكلم GitHub على طول.</p>
+  </div>
+</section>
+
+<!-- ============ app ============ -->
+<div class="app" id="appView" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="topbar-brand">
+        <span class="brand-mark sm" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.6"/><path d="M13 12.5l7 8.2 7-8.2M20 20.7V28" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="topbar-txt">
+          <strong id="appStoreName">المتجر</strong>
+          <span class="repo-chip" id="repoChip" dir="ltr"></span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="ghost-btn" id="viewSite" href="../" target="_blank" rel="noopener">الموقع ↗</a>
+        <button class="ghost-btn" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-on" data-tab="products" role="tab">المنتجات <span class="tab-n" id="tabProdCount">0</span></button>
+      <button class="tab" data-tab="categories" role="tab">الأقسام</button>
+      <button class="tab" data-tab="settings" role="tab">إعدادات المتجر</button>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- products -->
+    <section class="panel" id="panel-products">
+      <div class="toolbar">
+        <div class="search-mini">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="prodSearch" type="search" placeholder="دوّر على منتج…" autocomplete="off" />
+        </div>
+        <button class="btn btn-maroon" id="newProductBtn" type="button">+ منتج جديد</button>
+      </div>
+
+      <div class="list" id="prodList"></div>
+
+      <div class="empty-state" id="prodEmpty" hidden>
+        <p class="empty-title">مفيش منتجات لسه</p>
+        <p class="empty-text">دوس «+ منتج جديد» وتضيف أول منتج بالصورة والسعر.</p>
+      </div>
+    </section>
+
+    <!-- categories -->
+    <section class="panel" id="panel-categories" hidden>
+      <form class="cat-add" id="catAddForm">
+        <div class="cat-add-row">
+          <input id="newCatName" type="text" dir="auto" placeholder="اسم القسم الجديد، مثلاً: T-Shirts" required />
+          <input id="newCatDesc" type="text" dir="auto" placeholder="وصف قصير (اختياري)" />
+        </div>
+        <button class="btn btn-maroon" type="submit">إضافة قسم</button>
+      </form>
+
+      <p class="panel-note">ترتيب الأقسام هنا هو نفسه ترتيبها في الموقع. مش هينفع تمسح قسم فيه منتجات.</p>
+      <div class="list" id="catList"></div>
+    </section>
+
+    <!-- settings -->
+    <section class="panel" id="panel-settings" hidden>
+      <form id="settingsForm" class="settings-form">
+        <div class="field">
+          <label for="sStoreName">اسم المتجر</label>
+          <input id="sStoreName" type="text" dir="auto" />
+          <span class="hint">بيظهر في الهيدر والفوتر وعنوان الصفحة.</span>
+        </div>
+
+        <div class="field">
+          <label for="sTagline">سطر تحت الاسم</label>
+          <input id="sTagline" type="text" dir="auto" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="sWhatsapp">رقم واتساب الطلبات</label>
+            <input id="sWhatsapp" type="tel" dir="ltr" inputmode="tel" placeholder="201012406413" />
+            <span class="hint">بصيغة دولية من غير <code dir="ltr">+</code>، مثال: <code dir="ltr">201012406413</code></span>
+          </div>
+          <div class="field">
+            <label for="sCurrency">العملة</label>
+            <input id="sCurrency" type="text" dir="ltr" placeholder="EGP" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sAnnouncement">الشريط المتحرك فوق</label>
+          <textarea id="sAnnouncement" rows="3" dir="auto"></textarea>
+          <span class="hint">افصل بين كل جملة والتانية بـ <code dir="ltr">·</code> أو <code dir="ltr">|</code></span>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>بانر الصفحة الرئيسية</legend>
+          <div class="field">
+            <label for="sBannerKicker">السطر الصغير فوق العنوان</label>
+            <input id="sBannerKicker" type="text" dir="auto" />
+          </div>
+          <div class="field">
+            <label for="sBannerTitle">العنوان الكبير</label>
+            <input id="sBannerTitle" type="text" dir="auto" />
+          </div>
+          <div class="field">
+            <label for="sBannerText">نص البانر</label>
+            <textarea id="sBannerText" rows="3" dir="auto"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="sInstagram">لينك إنستجرام (اختياري)</label>
+          <input id="sInstagram" type="url" dir="ltr" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="save-bar">
+          <button class="btn btn-maroon" type="submit" id="settingsSave">حفظ الإعدادات</button>
+          <span class="saved-note" id="settingsNote"></span>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <button class="fab" id="fabNew" type="button" aria-label="منتج جديد">+</button>
+</div>
+
+<!-- ============ product sheet ============ -->
+<div class="sheet-scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <header class="sheet-head">
+    <h2 id="sheetTitle">منتج جديد</h2>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <form class="sheet-body" id="productForm" novalidate>
+    <div class="field">
+      <label for="pName">اسم المنتج</label>
+      <input id="pName" type="text" dir="auto" required />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="pPrice">السعر (EGP)</label>
+        <input id="pPrice" type="number" min="0" step="1" inputmode="decimal" required />
+      </div>
+      <div class="field">
+        <label for="pCategory">القسم</label>
+        <select id="pCategory"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="pDesc">الوصف</label>
+      <textarea id="pDesc" rows="3" dir="auto" placeholder="سطر أو اتنين عن المنتج"></textarea>
+    </div>
+
+    <div class="field">
+      <label>الصورة</label>
+      <div class="img-pick">
+        <div class="img-preview" id="imgPreview">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="8.6" cy="10" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 17l4.6-4.4 3.4 3.2 3-2.6L20 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>مفيش صورة</span>
+        </div>
+        <div class="img-actions">
+          <label class="btn btn-outline sm" for="imgFile">اختار صورة</label>
+          <input id="imgFile" type="file" accept="image/*" hidden />
+          <label class="btn btn-outline sm" for="imgCam">صوّر بالكاميرا</label>
+          <input id="imgCam" type="file" accept="image/*" capture="environment" hidden />
+          <button class="btn btn-quiet sm" id="imgClear" type="button" hidden>شيل الصورة</button>
+          <span class="hint" id="imgHint">الصورة بتتصغّر وبتتحول webp أوتوماتيك قبل الرفع.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="pOrder">الترتيب</label>
+        <input id="pOrder" type="number" min="1" step="1" inputmode="numeric" />
+        <span class="hint">الأرقام الأصغر بتظهر الأول.</span>
+      </div>
+      <div class="field">
+        <label>مميز</label>
+        <label class="switch">
+          <input id="pFeatured" type="checkbox" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-text">يتحط في المقدمة وبادج Featured</span>
+        </label>
+      </div>
+    </div>
+
+    <p class="form-error" id="prodError" hidden></p>
+
+    <div class="sheet-actions">
+      <button class="btn btn-maroon full" type="submit" id="prodSave">حفظ المنتج</button>
+      <button class="btn btn-quiet" id="prodDelete" type="button" hidden>مسح المنتج</button>
+    </div>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

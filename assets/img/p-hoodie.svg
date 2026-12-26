@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Heavyweight hoodie">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f2ec"/><stop offset="1" stop-color="#eedfd3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="252" fill="#ffffff" opacity="0.42"/>
+  <path d="M300 268 L368 232 L432 232 L500 268 L588 342 L524 414 L500 382 L500 762 H300 V382 L276 414 L212 342 Z" fill="#c0603a" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M330 258 C348 176 452 176 470 258 C440 296 360 296 330 258 Z" fill="#a94f2d" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M338 268 C360 244 440 244 462 268" stroke="#1f1c18" stroke-width="4" opacity="0.4" fill="none"/>
+  <path d="M372 282 V386" stroke="#f7f1e7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M428 282 V386" stroke="#f7f1e7" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="372" cy="392" r="7" fill="#f7f1e7"/><circle cx="428" cy="392" r="7" fill="#f7f1e7"/>
+  <path d="M338 596 H462 V700 H338 Z" fill="none" stroke="#1f1c18" stroke-width="4" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M320 320 V740" stroke="#ffffff" stroke-width="6" opacity="0.16"/>
+  <ellipse cx="400" cy="800" rx="190" ry="17" fill="#1f1c18" opacity="0.10"/>
+</svg>

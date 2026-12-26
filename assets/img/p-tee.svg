@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Oversized cotton tee">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f6f0"/><stop offset="1" stop-color="#e8e3d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="252" fill="#ffffff" opacity="0.42"/>
+  <path d="M300 274 L368 244 C382 280 418 280 432 244 L500 274 L582 346 L520 414 L500 388 L500 762 H300 V388 L280 414 L218 346 Z" fill="#efe9dc" stroke="#1f1c18" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M368 244 C382 292 418 292 432 244" fill="none" stroke="#1f1c18" stroke-width="5" opacity="0.55"/>
+  <path d="M500 380 C500 340 512 320 530 300" stroke="#1f1c18" stroke-width="3" opacity="0.15" fill="none"/>
+  <path d="M300 380 C300 340 288 320 270 300" stroke="#1f1c18" stroke-width="3" opacity="0.15" fill="none"/>
+  <path d="M330 700 H470" stroke="#1f1c18" stroke-width="3" opacity="0.12"/>
+  <ellipse cx="400" cy="800" rx="185" ry="17" fill="#1f1c18" opacity="0.10"/>
+</svg>

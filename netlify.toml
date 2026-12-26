@@ -1,0 +1,22 @@
+# Netlify configuration — static site, no build step needed.
+[build]
+  publish = "."
+  command = ""
+
+# Keep the product data fresh so edits made in the admin panel show up immediately.
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Uploaded product images never change once written, so cache them hard.
+[[headers]]
+  for = "/assets/img/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Steel watch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ee"/><stop offset="1" stop-color="#e6e2d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="252" fill="#ffffff" opacity="0.42"/>
+  <rect x="344" y="180" width="112" height="640" rx="52" fill="#2b2723"/>
+  <path d="M344 300 H456 M344 700 H456" stroke="#4a453e" stroke-width="4"/>
+  <circle cx="400" cy="500" r="128" fill="#f5efe3" stroke="#1f1c18" stroke-width="8"/>
+  <circle cx="400" cy="500" r="106" fill="none" stroke="#1f1c18" stroke-width="2" opacity="0.35"/>
+  <path d="M400 406 V424 M476 500 H494 M400 576 V594 M324 500 H306" stroke="#1f1c18" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 500 V432" stroke="#1f1c18" stroke-width="7" stroke-linecap="round"/>
+  <path d="M400 500 L462 526" stroke="#1f1c18" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="500" r="7" fill="#1f1c18"/>
+  <rect x="522" y="482" width="26" height="34" rx="8" fill="#2b2723"/>
+  <path d="M356 200 V780" stroke="#ffffff" stroke-width="5" opacity="0.07"/>
+  <ellipse cx="400" cy="840" rx="150" ry="17" fill="#1f1c18" opacity="0.10"/>
+</svg>
