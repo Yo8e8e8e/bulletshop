@@ -291,12 +291,25 @@
     return items;
   }
 
+  function updateShopChrome() {
+    var none = state.products.length === 0;
+    var chips = $("#categories");
+    var layout = $(".shop-layout");
+    var block = $("#shopEmpty");
+    if (chips) chips.hidden = none;
+    if (layout) layout.hidden = none;
+    if (block) block.hidden = !none;
+    var fab = $("#waFab");
+    if (fab) fab.hidden = false;
+  }
+
   function renderGrid() {
     var grid = $("#grid");
     var empty = $("#empty");
     var count = $("#resultCount");
     if (!grid) return;
 
+    updateShopChrome();
     var items = filtered();
     if (count) {
       count.textContent = state.onlyWished
@@ -619,14 +632,25 @@
     paint();
   }
 
+  var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2S3.9 16.2 3.9 10.7A4.7 4.7 0 0 1 12 7.2a4.7 4.7 0 0 1 8.1 3.5c0 5.5-8.1 10.5-8.1 10.5Z" fill="currentColor"/></svg>';
+
   function splitHero() {
     var h1 = $("#bannerTitle");
     if (!h1 || REDUCED) return;
-    var words = (h1.textContent || "").trim().split(/\s+/).filter(Boolean);
+    var raw = (h1.innerText || h1.textContent || "");
+    var lines = raw.split(/\r?\n/)
+      .map(function (l) { return l.trim(); })
+      .filter(Boolean);
+    var words = lines.join(" ").split(/\s+/).filter(Boolean);
     if (words.length < 2) return;
-    h1.innerHTML = words.map(function (w, i) {
-      return '<span class="w"><span class="wi" style="--i:' + i + '">' + esc(w) + "</span></span>";
-    }).join(" ");
+    var i = 0;
+    h1.innerHTML = lines.map(function (line) {
+      return line.split(/\s+/).filter(Boolean).map(function (w) {
+        var inner = /[\u2764\u2665]/.test(w) ? HEART_SVG : esc(w);
+        return '<span class="w"><span class="wi' + (inner === HEART_SVG ? " heart" : "") +
+          '" style="--i:' + (i++) + '">' + inner + "</span></span>";
+      }).join(" ");
+    }).join('<br class="hl" />');
     h1.classList.add("split");
   }
 
@@ -687,6 +711,15 @@
   /* ---------------- events ---------------- */
   function bind() {
     var header = $("#header");
+    function syncHeadH() {
+      if (!header) return;
+      var h = header.getBoundingClientRect().height;
+      if (h > 0) document.documentElement.style.setProperty("--head-h", Math.round(h) + "px");
+    }
+    syncHeadH();
+    window.addEventListener("resize", syncHeadH);
+    window.addEventListener("orientationchange", syncHeadH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeadH);
     window.addEventListener("scroll", function () {
       if (header) header.classList.toggle("scrolled", window.scrollY > 8);
     }, { passive: true });

@@ -267,10 +267,10 @@
         repoInfo = info;
         state.branch = info.default_branch || "main";
         saveCreds();
-        return loadAll();
+        return enterOrBootstrap();
       })
-      .then(function () {
-        enterApp();
+      .then(function (entered) {
+        if (!entered) return;
         if (repoInfo && repoInfo.permissions && repoInfo.permissions.push === false) {
           toast("التوكن مقروء بس — الحفظ هيفشل. خلي Contents: Read and write", true);
         }
@@ -746,6 +746,236 @@
   }
 
   /* ---------------- events ---------------- */
+  /* ---------------- first run: upload the site into an empty repo ----------------
+     The repo starts empty because GitHub's web uploader can't take folders from
+     a phone. So this panel reads its own site (the copy you are looking at,
+     fetched with relative URLs) and commits every file at once through the
+     Git Data API: blobs -> one tree -> one commit -> move the branch. */
+  var SITE_FILES = [
+    "README.md",
+    "admin/admin.css",
+    "admin/admin.js",
+    "admin/manifest.json",
+    "admin/index.html",
+    "assets/css/style.css",
+    "assets/fonts/cairo-arabic.woff2",
+    "assets/fonts/instrument-serif-italic.woff2",
+    "assets/fonts/instrument-serif.woff2",
+    "assets/fonts/inter-latin.woff2",
+    "assets/img/favicon.svg",
+    "assets/img/p-candle.svg",
+    "assets/img/p-cap.svg",
+    "assets/img/p-gift.svg",
+    "assets/img/p-hoodie.svg",
+    "assets/img/p-mug.svg",
+    "assets/img/p-tee.svg",
+    "assets/img/p-tote.svg",
+    "assets/img/p-watch.svg",
+    "assets/img/placeholder.svg",
+    "assets/img/uploads/.gitkeep",
+    "assets/js/app.js",
+    "assets/js/seed.js",
+    "content/categories.json",
+    "content/products.json",
+    "content/settings.json",
+    "index.html",
+    "netlify.toml"
+  ];
+
+  function bootEls() {
+    return {
+      view: $("#bootView"), card: $("#bootCard"), done: $("#bootDone"),
+      btn: $("#bootBtn"), skip: $("#bootSkip"), enter: $("#bootEnter"),
+      prog: $("#bootProg"), bar: $("#bootBar"), status: $("#bootStatus"),
+      error: $("#bootError"), repo: $("#bootRepo"), count: $("#bootCount"),
+      zip: $("#bootZipFact"), see: $("#bootSeeRepo"), doneText: $("#bootDoneText")
+    };
+  }
+
+  // Only when the repo has no index.html yet (an empty repo, or one where only
+  // a zip got uploaded).
+  function checkNeedsBootstrap() {
+    return gh(repoPath() + "/contents/index.html?ref=" + encodeURIComponent(state.branch))
+      .then(function () { return false; })
+      .catch(function (e) {
+        if (e.status === 404) return true;
+        throw e;
+      });
+  }
+
+  function showBootstrap() {
+    var ui = bootEls();
+    if (!ui.view) return;
+    $("#authView").hidden = true;
+    $("#appView").hidden = true;
+    ui.view.hidden = false;
+    ui.card.hidden = false;
+    ui.done.hidden = true;
+    ui.repo.textContent = state.owner + "/" + state.repo;
+    ui.count.textContent = String(SITE_FILES.length);
+    ui.zip.hidden = true;
+    ui.prog.hidden = true;
+    ui.bar.style.width = "0%";
+    ui.error.hidden = true;
+    ui.btn.disabled = false;
+    ui.btn.textContent = "ارفع الموقع على GitHub";
+    window.scrollTo(0, 0);
+  }
+
+  function siteFileList() {
+    return fetch("../admin/manifest.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var list = (j && j.files) || [];
+        return list.length ? list : SITE_FILES;
+      })
+      .catch(function () { return SITE_FILES; });
+  }
+
+  function fetchSiteBytes(path) {
+    return fetch("../" + path, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) {
+          var err = new Error(path + " — HTTP " + res.status);
+          err.sitePath = path;
+          err.status = res.status;
+          throw err;
+        }
+        return res.arrayBuffer();
+      })
+      .then(function (buf) { return new Uint8Array(buf); });
+  }
+
+  function getHead() {
+    return gh(repoPath() + "/git/ref/heads/" + state.branch)
+      .then(function (ref) {
+        return gh(repoPath() + "/git/commits/" + ref.object.sha).then(function (c) {
+          return { commit: c.sha, tree: c.tree.sha };
+        });
+      })
+      .catch(function (e) {
+        if (e.status === 404 || e.status === 409 || e.status === 422) return null;
+        throw e;
+      });
+  }
+
+  // one commit: blobs -> tree -> commit -> branch
+  async function bootstrapOneCommit(files, onStep) {
+    var head = await getHead();
+    var stale = [];
+    if (head) {
+      try {
+        var t = await gh(repoPath() + "/git/trees/" + head.tree);
+        stale = (t.tree || [])
+          .filter(function (e) { return e.type === "blob" && /\.zip$/i.test(e.path); })
+          .map(function (e) { return e.path; });
+      } catch (e) {}
+    }
+
+    var entries = [];
+    for (var i = 0; i < files.length; i++) {
+      var bytes = await fetchSiteBytes(files[i]);
+      var blob = await gh(repoPath() + "/git/blobs", {
+        method: "POST",
+        body: { content: b64encodeBytes(bytes), encoding: "base64" }
+      });
+      entries.push({ path: files[i], mode: "100644", type: "blob", sha: blob.sha });
+      onStep(i + 1, files.length, files[i]);
+    }
+    // drop any zip someone uploaded by hand
+    stale.forEach(function (p) {
+      entries.push({ path: p, mode: "100644", type: "blob", sha: null });
+    });
+
+    var treeBody = { tree: entries };
+    if (head) treeBody.base_tree = head.tree;
+    var tree = await gh(repoPath() + "/git/trees", { method: "POST", body: treeBody });
+
+    var msg = "site: upload BulletShop (" + files.length + " files)";
+    if (stale.length) msg += " · remove " + stale.join(", ");
+    var commit = await gh(repoPath() + "/git/commits", {
+      method: "POST",
+      body: { message: msg, tree: tree.sha, parents: head ? [head.commit] : [] }
+    });
+
+    if (head) {
+      await gh(repoPath() + "/git/refs/heads/" + state.branch, {
+        method: "PATCH", body: { sha: commit.sha, force: false }
+      });
+    } else {
+      await gh(repoPath() + "/git/refs", {
+        method: "POST", body: { ref: "refs/heads/" + state.branch, sha: commit.sha }
+      });
+    }
+    return { files: files.length, deleted: stale };
+  }
+
+  // plain Contents API, one file per commit — used if the tree API is refused
+  async function bootstrapPerFile(files, onStep) {
+    for (var i = 0; i < files.length; i++) {
+      var bytes = await fetchSiteBytes(files[i]);
+      await putBinary(files[i], b64encodeBytes(bytes), "site: upload " + files[i]);
+      onStep(i + 1, files.length, files[i]);
+    }
+    return { files: files.length, deleted: [] };
+  }
+
+  async function runBootstrap() {
+    var ui = bootEls();
+    ui.btn.disabled = true;
+    ui.skip.disabled = true;
+    ui.btn.textContent = "بيرفع…";
+    ui.error.hidden = true;
+    ui.prog.hidden = false;
+    ui.bar.style.width = "0%";
+    ui.status.textContent = "بيفتح الملفات…";
+
+    var onStep = function (done, total, path) {
+      ui.bar.style.width = Math.round((done / total) * 100) + "%";
+      ui.status.textContent = done + "/" + total + " · " + path;
+    };
+
+    try {
+      var files = await siteFileList();
+      ui.count.textContent = String(files.length);
+      var res;
+      try {
+        res = await bootstrapOneCommit(files, onStep);
+      } catch (e) {
+        if (e.status === 401 || e.sitePath) throw e;
+        res = await bootstrapPerFile(files, onStep);
+      }
+      ui.card.hidden = true;
+      ui.done.hidden = false;
+      ui.doneText.textContent = "اترفع " + res.files + " ملف على " + state.owner + "/" + state.repo +
+        " في commit واحد" + (res.deleted.length ? "، واتمسح " + res.deleted.join(", ") : "") + ".";
+      ui.see.href = "https://github.com/" + state.owner + "/" + state.repo;
+      toast("تم رفع الموقع");
+      loadAll().catch(function () {});
+    } catch (e) {
+      ui.prog.hidden = true;
+      var msg;
+      if (e.sitePath) {
+        msg = "مش لاقي ملف على النسخة المستضافة (" + e.sitePath + "). معناها النسخة اللي فاتحها ناقصة — ارفع الـ zip الأخير على الاستضافة وافتح /admin تاني.";
+      } else {
+        msg = humanError(e);
+      }
+      ui.error.textContent = msg;
+      ui.error.hidden = false;
+    } finally {
+      ui.btn.disabled = false;
+      ui.skip.disabled = false;
+      ui.btn.textContent = "جرّب تاني";
+    }
+  }
+
+  function enterOrBootstrap() {
+    return checkNeedsBootstrap().then(function (need) {
+      if (need) { showBootstrap(); return false; }
+      return loadAll().then(function () { enterApp(); return true; });
+    });
+  }
+
   function bind() {
     $("#loginForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -759,6 +989,19 @@
       this.textContent = show ? "إخفاء" : "إظهار";
     });
 
+    var ui = bootEls();
+    if (ui.btn) {
+      ui.btn.addEventListener("click", function () { runBootstrap(); });
+      ui.skip.addEventListener("click", function () {
+        ui.view.hidden = true;
+        state.products = []; state.categories = []; state.settings = {};
+        enterApp();
+      });
+      ui.enter.addEventListener("click", function () {
+        ui.view.hidden = true;
+        loadAll().then(function () { enterApp(); }).catch(function () { enterApp(); });
+      });
+    }
     $("#logoutBtn").addEventListener("click", function () {
       if (!confirm("تخرج من اللوحة؟ التوكن هيتشال من المتصفح.")) return;
       clearCreds();
@@ -869,9 +1112,8 @@
     gh(repoPath()).then(function (info) {
       state.branch = info.default_branch || state.branch;
       saveCreds();
-      return loadAll();
+      return enterOrBootstrap();
     }).then(function () {
-      enterApp();
     }).catch(function (e) {
       clearCreds();
       state.token = "";

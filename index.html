@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>BulletShop — Curated everyday goods</title>
   <meta name="description" content="A small, carefully chosen collection of everyday pieces. Order in two taps on WhatsApp. Cash on delivery across Egypt." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0a1710" />
   <meta property="og:title" content="BulletShop — Curated everyday goods" />
   <meta property="og:description" content="A small, carefully chosen collection of everyday pieces. Order on WhatsApp, pay cash on delivery." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -33,7 +33,7 @@
     <div class="wrap head-main">
       <a class="brand" href="#top" aria-label="Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.4"/><path d="M13 12.5l7 8.2 7-8.2M20 20.7V28" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 1.4c3.2 2.8 5 5.6 5 8.8v9.2H7v-9.2c0-3.2 1.8-6 5-8.8Z" fill="currentColor"/><path d="M7 14.4h10" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="5.5" y="19.4" width="13" height="3.2" rx="1.3" fill="currentColor" opacity=".72"/></svg>
         </span>
         <span class="brand-name" data-store-name>BulletShop</span>
       </a>
@@ -64,18 +64,13 @@
 
     <div class="head-nav">
       <div class="wrap nav-in">
-        <nav class="nav" aria-label="Main">
-          <a href="#shop" class="nav-strong">Home</a>
-          <a href="#shop">New arrivals</a>
-          <a href="#categories">Categories</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+        <nav class="nav nav-main" aria-label="Main">
+          <a href="#shop">Shop</a>
+          <a href="#why">Why us</a>
+          <a href="#payments">Payments</a>
+          <!-- TODO: replace with Youssef's real Telegram link when it arrives -->
+          <a class="nav-cta" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
         </nav>
-        <div class="nav-right">
-          <a href="#about">Why us</a>
-          <a href="#contact">WhatsApp</a>
-          <a href="admin/">Admin</a>
-        </div>
       </div>
     </div>
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -87,14 +82,14 @@
       <div class="wrap">
         <div class="banner-card">
           <div class="banner-copy">
-            <span class="banner-kicker" id="bannerKicker">New in</span>
-            <h1 id="bannerTitle">The new collection is here</h1>
-            <p id="bannerText">Small batch, chosen with care. A short list of everyday pieces — picked for quality, priced fairly, delivered to your door.</p>
+            <span class="banner-kicker" id="bannerKicker"></span>
+            <h1 id="bannerTitle">Shopping<br />Made simple ❤️</h1>
+            <p id="bannerText">Browse the catalog, pick a product and finish your order with us on WhatsApp.</p>
             <div class="banner-cta">
-              <a class="btn btn-maroon" href="#shop">Shop now</a>
+              <a class="btn btn-maroon" href="#shop">Browse products</a>
               <a class="btn btn-line" id="heroWa" href="https://wa.me/201012406413" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.1 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5Z"/></svg>
-                Order on WhatsApp
+                Chat on WhatsApp
               </a>
             </div>
             <ul class="banner-points">
@@ -112,10 +107,57 @@
       </div>
     </section>
 
+    <!-- why us -->
+    <section class="why" id="why">
+      <div class="wrap">
+        <p class="eyebrow-muted" data-reveal>Why us</p>
+        <h2 class="sec-title" data-reveal>Why customers choose us</h2>
+        <div class="why-grid">
+          <article class="why-card" data-reveal>
+            <span class="why-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.4 4.8 13.1h5.4l-.6 8.5 8.6-10.8h-5.5l.5-8.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Fast delivery</h3>
+            <p>Within 24 hours</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <span class="why-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.9 4.6 5.7v5.6c0 4.6 3.1 8.2 7.4 9.8 4.3-1.6 7.4-5.2 7.4-9.8V5.7L12 2.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 12.1l2.1 2.1 3.9-4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>24-hour warranty support</h3>
+            <p>We stand behind every order</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <span class="why-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.2 5.1h15.6v10.4H9.4L4.2 19V5.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 9.1h7.2M8.4 12.1h4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Extended help &amp; customer service</h3>
+            <p>Real people, quick answers</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <span class="why-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m12 3.1 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.6l6.1-.9L12 3.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Trusted since 2022</h3>
+            <p>Serving customers since 2022</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- shop -->
     <section class="shop" id="shop">
       <div class="wrap">
         <h2 class="sec-rule" data-reveal><span>Shop</span><i></i><span>Section</span></h2>
+
+        <div class="shop-empty" id="shopEmpty" hidden>
+          <span class="shop-empty-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 1.4c3.2 2.8 5 5.6 5 8.8v9.2H7v-9.2c0-3.2 1.8-6 5-8.8Z" fill="currentColor"/><path d="M7 14.4h10" stroke="currentColor" stroke-width="1.1" opacity=".45"/><rect x="5.5" y="19.4" width="13" height="3.2" rx="1.3" fill="currentColor" opacity=".72"/></svg>
+          </span>
+          <h3 class="shop-empty-title">No products yet</h3>
+          <p class="shop-empty-text">New products coming soon.</p>
+          <a class="btn btn-outline" id="shopEmptyWa" href="https://wa.me/201012406413" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
 
         <div class="chips" id="categories" data-reveal></div>
 
@@ -161,24 +203,97 @@
       </div>
     </section>
 
-    <!-- trust -->
-    <section class="trust" id="about">
-      <div class="wrap trust-in">
-        <div class="trust-item" data-reveal>
-          <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h11v9H4zM15 10h3.5L21 13v3h-6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.6" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="17.5" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <div><h3>Fast delivery</h3><p>Shipped across Egypt, usually within a few days.</p></div>
-        </div>
-        <div class="trust-item" data-reveal>
-          <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.5"/></svg></span>
-          <div><h3>Cash on delivery</h3><p>Check your order first, pay when it arrives.</p></div>
-        </div>
-        <div class="trust-item" data-reveal>
-          <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.6-7 9-7 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-          <div><h3>Hand-picked</h3><p>Every piece is chosen and checked before it goes live.</p></div>
-        </div>
-        <div class="trust-item" data-reveal>
-          <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 3V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-          <div><h3>A real person</h3><p>Your order goes straight to WhatsApp. Someone answers.</p></div>
+    <!-- payments -->
+    <section class="pay" id="payments">
+      <div class="wrap">
+        <div class="pay-panel" data-reveal>
+          <div class="pay-head">
+            <p class="eyebrow">Payments</p>
+            <h2>Payment methods we accept</h2>
+          </div>
+          <ul class="pay-coins">
+            <li class="coin" style="--c:#26a17b">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5.4 6.6h13.2M12 6.6v10.8M8.2 11.4h7.6"/></svg></span>
+              <span class="coin-name">USDT</span>
+            </li>
+            <li class="coin" style="--c:#2775ca">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 8.5c-.8-.9-2-1.4-3.3-1.4-2 0-3.5 1.1-3.5 2.7 0 1.7 1.6 2.2 3.5 2.7 1.9.5 3.5 1 3.5 2.7 0 1.6-1.5 2.7-3.5 2.7-1.3 0-2.5-.5-3.3-1.4"/><path d="M12 4.6v2.2M12 17.2v2.2"/></svg></span>
+              <span class="coin-name">USDC</span>
+            </li>
+            <li class="coin" style="--c:#f7931a">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 5.8h4.3a3 3 0 0 1 0 6H9.2zM9.2 11.8h4.9a3.2 3.2 0 0 1 0 6.4H9.2z"/><path d="M10.6 4v1.8M13.2 4v1.8M10.6 18.2v1.9M13.2 18.2v1.9"/></svg></span>
+              <span class="coin-name">Bitcoin</span>
+            </li>
+            <li class="coin" style="--c:#627eea">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4 6.3 12.2 12 15.5l5.7-3.3z"/><path d="M12 17.1 6.3 13.8 12 20.6l5.7-6.8z" opacity=".72"/></svg></span>
+              <span class="coin-name">Ethereum</span>
+            </li>
+            <li class="coin" style="--c:#f3ba2f">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 14.9 6.1 12 9 9.1 6.1z"/><path d="M7.2 8 10.1 10.9 7.2 13.8 4.3 10.9z"/><path d="M16.8 8 19.7 10.9 16.8 13.8 13.9 10.9z"/><path d="M12 14.2 14.9 17.1 12 20 9.1 17.1z"/><path d="M12 9.9 14.1 12 12 14.1 9.9 12z"/></svg></span>
+              <span class="coin-name">BNB</span>
+            </li>
+            <li class="coin" style="--c:#4a5568">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.6h3.2l4.2 4.2 4.2-4.2h3.2"/><path d="M4.6 18.4h3.2l4.2-4.2 4.2 4.2h3.2"/></svg></span>
+              <span class="coin-name">XRP</span>
+            </li>
+            <li class="coin" style="--c:#9945ff">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.6 6.4h11.8l-2.6 2.6H5z"/><path d="M5 10.7h11.8l2.6 2.6H7.6z"/><path d="M7.6 15h11.8l-2.6 2.6H5z"/></svg></span>
+              <span class="coin-name">Solana</span>
+            </li>
+            <li class="coin" style="--c:#eb0029">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 6.6 18.6 8.8"/><path d="M12.4 7.9v10.5"/></svg></span>
+              <span class="coin-name">TRON</span>
+            </li>
+            <li class="coin" style="--c:#c2a633">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 5.8h3.6a6.2 6.2 0 0 1 0 12.4H9.4z"/><path d="M6.6 12h6.4"/></svg></span>
+              <span class="coin-name">Dogecoin</span>
+            </li>
+            <li class="coin" style="--c:#0033ad">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="5.7" r="1.2"/><circle cx="12" cy="18.3" r="1.2"/><circle cx="6.6" cy="8.9" r="1.2"/><circle cx="17.4" cy="8.9" r="1.2"/><circle cx="6.6" cy="15.1" r="1.2"/><circle cx="17.4" cy="15.1" r="1.2"/></svg></span>
+              <span class="coin-name">Cardano</span>
+            </li>
+            <li class="coin" style="--c:#345d9d">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 6.2v11.2h5.4"/><path d="M8.4 12.8 15.4 9.4"/></svg></span>
+              <span class="coin-name">Litecoin</span>
+            </li>
+            <li class="coin" style="--c:#f26822">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 17.6V7.4l6.6 6.6 6.6-6.6v10.2"/></svg></span>
+              <span class="coin-name">Monero</span>
+            </li>
+            <li class="coin" style="--c:#8247e5">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6 20 8.2v7.6L12 20.4 4 15.8V8.2z"/></svg></span>
+              <span class="coin-name">Polygon</span>
+            </li>
+            <li class="coin" style="--c:#0098ea">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.6 8.4h14.8L12 19.9z"/><path d="M12 8.4v11.5"/></svg></span>
+              <span class="coin-name">TON</span>
+            </li>
+            <li class="coin" style="--c:#e84142">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" opacity=".95"><path d="M12 4.4 20.3 19H3.7z"/></svg></span>
+              <span class="coin-name">Avalanche</span>
+            </li>
+            <li class="coin" style="--c:#375bd2">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.7 19.2 8v8L12 20.3 4.8 16V8z"/><path d="M12 8.4 15.2 10.2v3.6L12 15.6 8.8 13.8v-3.6z"/></svg></span>
+              <span class="coin-name">Chainlink</span>
+            </li>
+            <li class="coin" style="--c:#e6007a">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.4" cy="12" r="2.4"/><circle cx="12" cy="7.2" r="2.4"/><circle cx="17.6" cy="12" r="2.4"/><circle cx="12" cy="16.8" r="2.4"/></svg></span>
+              <span class="coin-name">Polkadot</span>
+            </li>
+            <li class="coin" style="--c:#f00500">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 4.8 10.2 8.6 6.1 9.9z" fill="currentColor" stroke="none"/><path d="M17.6 4.8 13.8 8.6 17.9 9.9z" fill="currentColor" stroke="none"/><circle cx="12" cy="13.6" r="4.9"/><circle cx="10.2" cy="12.9" r=".85" fill="currentColor" stroke="none"/><circle cx="13.8" cy="12.9" r=".85" fill="currentColor" stroke="none"/><path d="M12 15.5v1.2"/></svg></span>
+              <span class="coin-name">Shiba Inu</span>
+            </li>
+            <li class="coin" style="--c:#f5ac37">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 20.4 12 12 20.4 3.6 12z"/><path d="M7.8 12h8.4"/></svg></span>
+              <span class="coin-name">Dai</span>
+            </li>
+            <li class="coin" style="--c:#f0b90b">
+              <span class="coin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 5.8h4a3 3 0 0 1 0 6h-4zM9.6 11.8h4.6a3.1 3.1 0 0 1 0 6.2H9.6z"/><path d="M6.9 8.8h2.7M6.9 15.2h2.7"/></svg></span>
+              <span class="coin-name">BUSD</span>
+            </li>
+          </ul>
+          <p class="pay-note">Payment details are shared with you on Telegram after you place your order.</p>
         </div>
       </div>
     </section>
@@ -208,9 +323,11 @@
         <p data-store-tagline>Curated everyday goods</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#shop">New arrivals</a>
         <a href="#shop">Shop</a>
         <a href="#categories">Categories</a>
-        <a href="#about">About</a>
+        <a href="#why">About</a>
         <a href="#contact">Contact</a>
         <a href="admin/">Admin</a>
       </nav>
