@@ -8,6 +8,15 @@
       "description": "",
       "featured": false,
       "order": 10
+    },
+    {
+      "name": "يسيسي",
+      "price": 10,
+      "category": "Essentials",
+      "image": "",
+      "description": "",
+      "featured": false,
+      "order": 20
     }
   ]
 }
