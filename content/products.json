@@ -1,3 +1,13 @@
 {
-  "products": []
+  "products": [
+    {
+      "name": "بببببيسب",
+      "price": 10,
+      "category": "Essentials",
+      "image": "",
+      "description": "",
+      "featured": false,
+      "order": 10
+    }
+  ]
 }
